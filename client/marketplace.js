@@ -2,7 +2,7 @@ let web3;
 let contract;
 let userAccount;
 
-const contractAddress = "0x8267974D87D31033989E6378037C77032Eea5B1D"; // You'll get this after deployment
+const contractAddress = "0x99D462677cab21Bf833E500428d5312F771968B0"; // You'll get this after deployment
 
 const contractABI = [
     {

@@ -9,7 +9,6 @@ contract LocalMarketplace{
         string title;
         string description;
         uint256 price;
-        string imageHash;  // IPFS hash of the image
         bool isActive;
         uint256 createdAt;
     }
@@ -21,8 +20,7 @@ contract LocalMarketplace{
         uint256 indexed itemId, 
         address indexed seller, 
         string title, 
-        uint256 price, 
-        string imageHash
+        uint256 price
     );
     event ItemSold(uint256 indexed itemId, address indexed seller, address indexed buyer, uint256 price);
     event ItemDeactivated(uint256 indexed itemId);
@@ -34,12 +32,10 @@ contract LocalMarketplace{
     function listItem(
         string memory title, 
         string memory description, 
-        uint256 price,
-        string memory imageHash
+        uint256 price
     ) external returns (uint256) {
         require(price > 0, "Price must be greater than zero");
         require(bytes(title).length > 0, "Title cannot be empty");
-        require(bytes(imageHash).length > 0, "Image hash cannot be empty");
 
         _itemIds++;
         
@@ -49,12 +45,11 @@ contract LocalMarketplace{
             title: title,
             description: description,
             price: price,
-            imageHash: imageHash,
             isActive: true,
             createdAt: block.timestamp
         });
 
-        emit ItemListed(_itemIds, msg.sender, title, price, imageHash);
+        emit ItemListed(_itemIds, msg.sender, title, price);
         return _itemIds;
     }
 
