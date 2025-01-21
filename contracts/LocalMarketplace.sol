@@ -5,23 +5,17 @@ pragma solidity ^0.8.19;
 contract LocalMarketplace{
     struct Item {
         uint256 id;
-        address payable seller;
+        address seller;
         string title;
         string description;
         uint256 price;
         bool isActive;
-        uint256 createdAt;
     }
 
     uint256 private _itemIds;
     mapping(uint256 => Item) public items;
     
-    event ItemListed(
-        uint256 indexed itemId, 
-        address indexed seller, 
-        string title, 
-        uint256 price
-    );
+    event ItemListed(uint256 indexed itemId, address indexed seller, string title, uint256 price);
     event ItemSold(uint256 indexed itemId, address indexed seller, address indexed buyer, uint256 price);
     event ItemDeactivated(uint256 indexed itemId);
 
@@ -29,11 +23,10 @@ contract LocalMarketplace{
         _itemIds = 0;
     }
 
-    function listItem(
-        string memory title, 
-        string memory description, 
-        uint256 price
-    ) external returns (uint256) {
+    function listItem(string memory title, string memory description, uint256 price) 
+        external  
+        returns (uint256)
+    {
         require(price > 0, "Price must be greater than zero");
         require(bytes(title).length > 0, "Title cannot be empty");
 
@@ -41,34 +34,50 @@ contract LocalMarketplace{
         
         items[_itemIds] = Item({
             id: _itemIds,
-            seller: payable(msg.sender),
+            seller: msg.sender,
             title: title,
             description: description,
             price: price,
-            isActive: true,
-            createdAt: block.timestamp
+            isActive: true
         });
 
         emit ItemListed(_itemIds, msg.sender, title, price);
         return _itemIds;
     }
 
-    function purchaseItem(uint256 itemId) 
-        external 
-        payable 
-    {
-        Item storage item = items[itemId];
-        require(item.isActive, "Item is not active");
-        require(msg.sender != item.seller, "Sellers cannot buy their own items");
-        require(msg.value == item.price, "Incorrect payment amount");
+    // Add ID validation
+function purchaseItem(uint256 itemId) 
+    external
+    payable 
+{
+    require(itemId > 0 && itemId <= itemCount, "Invalid item ID");
+    
+    Item storage item = items[itemId];
+    require(item.seller != address(0), "Item does not exist");
+    require(item.isActive, "Item is not active");
+    require(msg.sender != item.seller, "Sellers cannot buy their own items");
+    require(msg.value == item.price, "Incorrect payment amount");
 
-        item.isActive = false;
-        
-        (bool success, ) = item.seller.call{value: msg.value}("");
-        require(success, "Transfer to seller failed");
+    // Update state before transfer to prevent reentrancy
+    item.isActive = false;
+    
+    // Transfer payment to seller
+    (bool success, ) = item.seller.call{value: msg.value}("");
+    require(success, "Transfer to seller failed");
 
-        emit ItemSold(itemId, item.seller, msg.sender, item.price);
-    }
+    // Emit event with more details
+    emit ItemSold(
+        itemId,
+        item.seller,
+        msg.sender,
+        item.price
+    );
+}
+
+// Add helper function to check item existence
+function itemExists(uint256 itemId) public view returns (bool) {
+    return itemId > 0 && itemId <= itemCount && items[itemId].seller != address(0);
+}
 
     function deactivateItem(uint256 itemId) external {
         Item storage item = items[itemId];
@@ -80,42 +89,48 @@ contract LocalMarketplace{
     }
 
     function getItem(uint256 itemId) external view returns (Item memory) {
+        require(itemId > 0 && itemId <= _itemIds, "Invalid item ID");
         return items[itemId];
     }
 
-    function getActiveItems(uint256 offset, uint256 limit) 
-        external 
-        view 
-        returns (Item[] memory) 
-    {
-        uint256 activeCount = 0;
+    function getAllItems() external view returns (Item[] memory) {
+        Item[] memory allItems = new Item[](_itemIds);
+        uint256 counter = 0;
+        
+        for (uint256 i = 1; i <= _itemIds; i++) {
+            allItems[counter] = items[i];
+            counter++;
+        }
+        
+        return allItems;
+    }
+
+    function getActiveItems() external view returns (Item[] memory) {
+        uint256 activeCount = getActiveItemCount();
+        Item[] memory activeItems = new Item[](activeCount);
+        uint256 counter = 0;
+        
         for (uint256 i = 1; i <= _itemIds; i++) {
             if (items[i].isActive) {
-                activeCount++;
+                activeItems[counter] = items[i];
+                counter++;
             }
         }
-
-        uint256 returnSize = limit;
-        if (offset >= activeCount) {
-            returnSize = 0;
-        } else if (offset + limit > activeCount) {
-            returnSize = activeCount - offset;
-        }
-
-        Item[] memory activeItems = new Item[](returnSize);
-        uint256 currentIndex = 0;
-        uint256 addedCount = 0;
-
-        for (uint256 i = 1; i <= _itemIds && addedCount < returnSize; i++) {
-            if (items[i].isActive) {
-                if (currentIndex >= offset) {
-                    activeItems[addedCount] = items[i];
-                    addedCount++;
-                }
-                currentIndex++;
-            }
-        }
-
+        
         return activeItems;
+    }
+
+    function getActiveItemCount() public view returns (uint256) {
+        uint256 count = 0;
+        for (uint256 i = 1; i <= _itemIds; i++) {
+            if (items[i].isActive) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    function getTotalItemCount() external view returns (uint256) {
+        return _itemIds;
     }
 }

@@ -1,241 +1,282 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Marketplace Local</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
     <style>
-        :root {
-            --primary-color: #4CAF50;
-            --secondary-color: #2196F3;
-        }
+      :root {
+        --primary-color: #4caf50;
+        --secondary-color: #2196f3;
+      }
 
-        body {
-            background-color: #f8f9fa;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+      body {
+        background-color: #f8f9fa;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
 
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+      .navbar {
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
 
-        .nav-tabs .nav-link {
-            color: #666;
-            border: none;
-            padding: 1rem 2rem;
-            transition: all 0.3s ease;
-        }
+      .nav-tabs .nav-link {
+        color: #666;
+        border: none;
+        padding: 1rem 2rem;
+        transition: all 0.3s ease;
+      }
 
-        .nav-tabs .nav-link.active {
-            color: var(--primary-color);
-            border-bottom: 3px solid var(--primary-color);
-            background: none;
-        }
+      .nav-tabs .nav-link.active {
+        color: var(--primary-color);
+        border-bottom: 3px solid var(--primary-color);
+        background: none;
+      }
 
-        .card {
-            border: none;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
+      .card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
+      .card:hover {
+        transform: translateY(-5px);
+      }
 
-        .card-img-top {
-            height: 200px;
-            object-fit: cover;
-        }
+      .card-img-top {
+        height: 200px;
+        object-fit: cover;
+      }
 
-        .btn-primary {
-            background-color: var(--primary-color);
-            border: none;
-        }
+      .btn-primary {
+        background-color: var(--primary-color);
+        border: none;
+      }
+      .marketplace-sections {
+        display: flex;
+        gap: 2rem;
+        margin: 20px;
+      }
 
-        .btn-primary:hover {
-            background-color: #45a049;
-        }
+      .section {
+        flex: 1;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
 
-        .image-preview {
-            width: 100%;
-            height: 200px;
-            border: 2px dashed #ddd;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
+      .section h2 {
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #dee2e6;
+      }
 
-        .image-preview img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
+      .item-card {
+        background: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
 
-        .price-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background-color: rgba(0,0,0,0.7);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-        }
+      .owner-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        background: #6c757d;
+        color: white;
+        border-radius: 4px;
+        font-size: 0.875rem;
+      }
 
-        .seller-info {
-            font-size: 0.9rem;
-            color: #666;
-        }
+      .item-card button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
 
-        #loadMore {
-            background-color: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 0.5rem 2rem;
-            border-radius: 20px;
-            margin: 2rem auto;
-            display: block;
-        }
+      .item-card button:hover {
+        background: #0056b3;
+      }
+
+      .btn-primary:hover {
+        background-color: #45a049;
+      }
+
+      .image-preview {
+        width: 100%;
+        height: 200px;
+        border: 2px dashed #ddd;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .image-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .price-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+      }
+
+      .seller-info {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      #loadMore {
+        background-color: var(--secondary-color);
+        color: white;
+        border: none;
+        padding: 0.5rem 2rem;
+        border-radius: 20px;
+        margin: 2rem auto;
+        display: block;
+      }
+      .wallet-status {
+        display: flex;
+        align-items: center;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <nav class="navbar navbar-expand-lg navbar-light">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="fas fa-store text-primary"></i> 
-                Marketplace Local
-            </a>
-            <div class="d-flex">
-                <button class="btn btn-outline-primary" id="connectButton">
-                    <i class="fas fa-wallet"></i> 
-                    Connecter le Portefeuille
-                </button>
-            </div>
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-store text-primary"></i>
+          Marketplace Local
+        </a>
+        <div class="d-flex">
+          <button
+            class="btn btn-outline-primary"
+            onclick="connectWallet()"
+            id="connectButton"
+          >
+            <i class="fas fa-wallet"></i>
+            Connecter le Portefeuille
+          </button>
         </div>
-    </nav>    
+      </div>
+    </nav>
 
     <div class="container mt-4">
-        <ul class="nav nav-tabs" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="browse-tab" data-bs-toggle="tab" data-bs-target="#browse" type="button">
-                    <i class="fas fa-shopping-cart"></i> Parcourir les Articles
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="sell-tab" data-bs-toggle="tab" data-bs-target="#sell" type="button">
-                    <i class="fas fa-plus"></i> Vendre un Article
-                </button>
-            </li>
-        </ul>
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link active"
+            id="browse-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#browse"
+            type="button"
+          >
+            <i class="fas fa-shopping-cart"></i> Parcourir les Articles
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="sell-tab"
+            data-bs-toggle="tab"
+            data-bs-target="#sell"
+            type="button"
+          >
+            <i class="fas fa-plus"></i> Vendre un Article
+          </button>
+        </li>
+      </ul>
 
-        <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="browse">
-                <div class="row mt-4" id="itemsList">
-=                </div>
-                <button id="loadMore" class="btn">Charger Plus</button>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="browse">
+          <!-- Replace the existing itemsList div with: -->
+          <div class="marketplace-sections">
+            <div class="section">
+              <h2>My Listed Items</h2>
+              <div class="row mt-4" id="myItemsList"></div>
             </div>
-
-            <div class="tab-pane fade" id="sell">
-                <div class="row mt-4">
-                    <div class="col-md-8 mx-auto">
-                        <div class="card">
-                            <div class="card-body">
-                                <h5 class="card-title mb-4">Créer une Nouvelle Annonce</h5>
-                                <form id="listItemForm">
-                                    <div class="mb-3">
-                                        <label class="form-label">Image de l'Article</label>
-                                        <div class="image-preview" onclick="document.getElementById('imageInput').click()">
-                                            <div id="previewPlaceholder">
-                                                <i class="fas fa-cloud-upload-alt fa-3x text-muted"></i>
-                                                <p class="text-muted mt-2">Cliquez pour ajouter une image</p>
-                                            </div>
-                                            <img id="imagePreview" style="display: none;">
-                                        </div>
-                                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Titre</label>
-                                        <input type="text" class="form-control" id="itemTitle" required>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Description</label>
-                                        <textarea class="form-control" id="itemDescription" rows="3" required></textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Prix (ETH)</label>
-                                        <input type="number" class="form-control" id="itemPrice" step="0.001" required>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary w-100">
-                                        <i class="fas fa-plus-circle"></i> Créer l'Annonce
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="section">
+              <h2>Other Items</h2>
+              <div class="row mt-4" id="othersItemsList"></div>
             </div>
+          </div>
         </div>
+
+        <div class="tab-pane fade" id="sell">
+          <div class="row mt-4">
+            <div class="col-md-8 mx-auto">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title mb-4">Créer une Nouvelle Annonce</h5>
+                  <form id="listItemForm">
+                    <div class="mb-3">
+                      <label class="form-label">Titre</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="itemTitle"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Description</label>
+                      <textarea
+                        class="form-control"
+                        id="itemDescription"
+                        rows="3"
+                        required
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Prix (ETH)</label>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="itemPrice"
+                        step="0.001"
+                        required
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      class="btn btn-primary w-100"
+                      onclick="DoSomething(event)"
+                    >
+                      <i class="fas fa-plus-circle"></i> Créer l'Annonce
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/ipfs-http-client/dist/index.min.js"></script>
     <script src="marketplace.js"></script>
-</body>
-</html> -->
-
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Local Marketplace - Ganache</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        .container { max-width: 800px; margin: 0 auto; }
-        .form-group { margin-bottom: 15px; }
-        input, button { padding: 8px; margin: 5px 0; }
-        .item-card {
-            border: 1px solid #ddd;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 5px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>Local Marketplace</h1>
-        
-        <div id="connection">
-            <button onclick="connectWallet()">Connect Wallet</button>
-            <p id="walletAddress"></p>
-        </div>
-
-        <div id="listItem">
-            <h2>List Item</h2>
-            <div class="form-group">
-                <input type="text" id="itemTitle" placeholder="Item Title">
-            </div>
-            <div class="form-group">
-                <input type="text" id="itemDescription" placeholder="Item Description">
-            </div>
-            <div class="form-group">
-                <input type="number" id="itemPrice" placeholder="Price in ETH" step="0.01">
-            </div>
-            <button onclick="listItem()">List Item</button>
-        </div>
-
-        <div id="items">
-            <h2>Available Items</h2>
-            <div id="itemsList"></div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
-    <script src="./marketplace.js"></script>
-</body>
+  </body>
 </html>
